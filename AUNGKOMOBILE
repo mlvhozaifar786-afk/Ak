@@ -1,0 +1,107 @@
+{
+  "project_name": "AUNGKO MOBILE",
+  "theme_mode": "system",
+  "themes": {
+    "light": {
+      "primaryColor": "#E53935",
+      "backgroundColor": "#FFFFFF",
+      "textColor": "#212121"
+    },
+    "dark": {
+      "primaryColor": "#E53935",
+      "backgroundColor": "#000000",
+      "textColor": "#FFFFFF"
+    }
+  },
+  "pages": [
+    {
+      "name": "LoginPage",
+      "widgets": [
+        {
+          "type": "Image",
+          "properties": { "asset": "assets/logo.png", "height": 120 }
+        },
+        {
+          "type": "Text",
+          "properties": { "value": "Admin Login", "fontSize": 22, "color": "#E53935" }
+        },
+        {
+          "type": "TextField",
+          "properties": { "hintText": "Email", "controller": "emailController" }
+        },
+        {
+          "type": "TextField",
+          "properties": { "hintText": "Password", "controller": "passwordController", "obscureText": true }
+        },
+        {
+          "type": "Button",
+          "properties": { "text": "Login", "action": "navigate:HomePage" }
+        }
+      ]
+    },
+    {
+      "name": "HomePage",
+      "widgets": [
+        {
+          "type": "AppBar",
+          "properties": {
+            "title": "AUNGKO MOBILE",
+            "actions": [
+              { "icon": "brightness_6", "action": "toggle_theme" }
+            ]
+          }
+        },
+        {
+          "type": "ListView",
+          "properties": { "dataSource": "Firestore:phones" },
+          "children": [
+            {
+              "type": "Card",
+              "children": [
+                { "type": "Image", "properties": { "url": "{item.photo}" } },
+                { "type": "Text", "properties": { "value": "{item.name}", "fontSize": 18 } },
+                { "type": "Text", "properties": { "value": "{item.price}", "fontSize": 16, "color": "#E53935" } },
+                {
+                  "type": "Row",
+                  "children": [
+                    { "type": "Button", "properties": { "text": "Edit", "action": "navigate:AddPhonePage" } },
+                    { "type": "Button", "properties": { "text": "Delete", "action": "delete_firestore_item" } }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "FloatingActionButton",
+          "properties": { "icon": "add", "action": "navigate:AddPhonePage" }
+        }
+      ]
+    },
+    {
+      "name": "AddPhonePage",
+      "widgets": [
+        {
+          "type": "AppBar",
+          "properties": { "title": "Add New Phone" }
+        },
+        {
+          "type": "ImagePicker",
+          "properties": { "controller": "photoController" }
+        },
+        {
+          "type": "TextField",
+          "properties": { "hintText": "Phone Name", "controller": "nameController" }
+        },
+        {
+          "type": "TextField",
+          "properties": { "hintText": "Price", "controller": "priceController" }
+        },
+        {
+          "type": "Button",
+          "properties": { "text": "Save", "action": "upload_to_firestore:phones" }
+        }
+      ]
+    }
+  ]
+}
